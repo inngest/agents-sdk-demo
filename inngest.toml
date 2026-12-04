@@ -1,0 +1,2 @@
+[apps.agents-sdk-demo]
+serve = { port = 8080, path = "/api/inngest" }

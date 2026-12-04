@@ -1,0 +1,23 @@
+{
+  "name": "agents-sdk-demo",
+  "scripts": {
+    "dev": "INNGEST_DEV=1 tsx watch --env-file-if-exists=.env src/server.ts",
+    "start": "tsx src/server.ts",
+    "inngest": "./bin/inngest-dev dev -u http://localhost:8080/api/inngest --no-discovery",
+    "typecheck": "tsc --noEmit",
+    "send": "INNGEST_DEV=1 tsx scripts/send.ts",
+    "deploy": "set -a && . ./.env && set +a && npx inngest-cli@latest deploy -- --build-arg OPENROUTER_API_KEY=$OPENROUTER_API_KEY"
+  },
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "inngest": "4.26.3-pr-1905.14",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}
